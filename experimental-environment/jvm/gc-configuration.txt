@@ -1,0 +1,16 @@
+Effective garbage collector: Parallel GC
+
+Evidence from the running JVM:
+-XX:+UseParallelGC
+-XX:-UseG1GC
+-XX:-UseConcMarkSweepGC
+-XX:-UseSerialGC
+
+The ServiceMix startup command did not explicitly include a GC-selection option. However, the effective JVM flags reported by the running process confirmed `-XX:+UseParallelGC`.
+
+The heap snapshot also reported:
+PSYoungGen
+ParOldGen
+
+Recommended manuscript wording:
+"The running JVM used the Parallel Garbage Collector, as confirmed from its effective runtime flags."

@@ -1,0 +1,19 @@
+Python runtime used by the simulator backend:
+
+python --version:
+Python 3.10.12
+
+python -VV:
+Python 3.10.12 (main, Mar  3 2026, 11:56:32) [GCC 11.4.0]
+
+which python:
+/home/labes2/repositories/wiser/m2smartsimulation/backend/venv/bin/python
+
+python -m pip --version:
+pip 22.0.2 from /home/labes2/repositories/wiser/m2smartsimulation/backend/venv/lib/python3.10/site-packages/pip (python 3.10)
+
+Dependency capture command executed:
+pip freeze | sort > requirements-experiment.txt
+
+Note:
+The generated requirements-experiment.txt file is located in the simulator backend directory on the host. Copy that file into this repository before publishing the final reproducibility package.

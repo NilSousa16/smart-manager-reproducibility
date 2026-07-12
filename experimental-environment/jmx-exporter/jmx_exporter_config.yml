@@ -1,0 +1,44 @@
+startDelaySeconds: 0
+ssl: false
+lowercaseOutputName: true
+lowercaseOutputLabelNames: true
+
+rules:
+  # Threads
+  - pattern: 'java.lang:type=Threading'
+    name: jvm_threads_current
+    attr:
+      ThreadCount: gauge
+      DaemonThreadCount: gauge
+
+  # Heap and NonHeap
+  - pattern: 'java.lang:type=Memory'
+    name: jvm_memory_bytes_used
+    attr:
+      HeapMemoryUsage.used: gauge
+      NonHeapMemoryUsage.used: gauge
+
+  - pattern: 'java.lang:type=Memory'
+    name: jvm_memory_bytes_committed
+    attr:
+      HeapMemoryUsage.committed: gauge
+      NonHeapMemoryUsage.committed: gauge
+
+  # Memory pools
+  - pattern: 'java.lang:type=MemoryPool,name=(.*)'
+    name: jvm_memory_pool_bytes_used
+    labels:
+      pool: "$1"
+    attr:
+      Usage.used: gauge
+
+  # Garbage Collector
+  - pattern: 'java.lang:type=GarbageCollector,name=(.*)'
+    name: jvm_gc_collection_seconds_total
+    labels:
+      collector: "$1"
+    attr:
+      CollectionTime: counter
+
+  # Fallback intentionally disabled
+  # - pattern: '.*'

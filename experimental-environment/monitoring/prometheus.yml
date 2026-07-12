@@ -1,0 +1,25 @@
+global:
+  scrape_interval: 5s
+
+scrape_configs:
+  # Karaf / m2server (JMX exporter on the VM)
+  - job_name: m2server
+    scrape_interval: 15s
+    scrape_timeout: 12s
+    metrics_path: /metrics
+    scheme: http
+    static_configs:
+      - targets: ['<SMART_MANAGER_HOST>:9661']
+
+  # Local simulator sidecar (/metrics on ports 9667 and 9668)
+  - job_name: sim_local
+    scrape_interval: 15s
+    scrape_timeout: 10s
+    static_configs:
+      # Prometheus runs in Docker and the simulator runs on the host.
+      - targets: ['host.docker.internal:9667']
+      - targets: ['host.docker.internal:9668']
+
+      # Alternative when Prometheus does not run in Docker and the simulator
+      # runs on the same host:
+      # - targets: ['localhost:9667']

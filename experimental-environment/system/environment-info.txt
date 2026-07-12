@@ -1,0 +1,24 @@
+Cloud provider: Amazon Web Services (AWS)
+Service: Amazon EC2
+Instance type: t3.large
+
+Operating system:
+Debian GNU/Linux 12 (bookworm)
+VERSION_ID=12
+VERSION_CODENAME=bookworm
+
+Architecture: x86_64
+vCPUs: 2
+CPU model exposed to the guest OS:
+Intel(R) Xeon(R) Platinum 8175M CPU @ 2.50GHz
+
+Virtualization:
+Hypervisor vendor reported by lscpu: KVM
+Virtualization type: full
+
+Memory:
+Memory visible to the guest OS: 7.7 GiB
+Swap: 0 B (disabled)
+
+Note:
+The CPU model is the model exposed to the EC2 guest operating system and should not be described as a dedicated physical CPU assigned exclusively to the experiment.

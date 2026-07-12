@@ -1,0 +1,4 @@
+Prometheus container mounts:
+
+/home/labes2/repositories/wiser/experiments/prometheus.yml -> /etc/prometheus/prometheus.yml
+/var/lib/docker/volumes/prometheus_data/_data -> /prometheus

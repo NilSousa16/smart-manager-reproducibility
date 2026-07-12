@@ -1,0 +1,14 @@
+\textbf{Response:} We thank the reviewer for highlighting the need for a more
+detailed description of the experimental environment. We revised the experimental
+setup to report the AWS EC2 instance type, operating system, vCPU and memory
+configuration, Java/JVM distribution and version, JVM heap settings, effective
+garbage collector, Apache ServiceMix and Karaf versions, simulator runtime,
+HTTP/CXF communication path, Prometheus and Grafana versions, and JMX Prometheus
+Exporter version. The running JVM was inspected directly to confirm the effective
+heap and garbage-collector settings. No explicit ServiceMix/Karaf or Jetty
+thread-pool size was identified in the inspected runtime configuration files;
+this finding is documented rather than assigning an unsupported numeric pool
+size. To keep the manuscript concise, the complete runtime, connector, JMX
+Exporter, Prometheus, Grafana, and simulator configurations, together with
+Docker image identifiers and inspection commands, are provided in a versioned
+reproducibility repository referenced from the manuscript.

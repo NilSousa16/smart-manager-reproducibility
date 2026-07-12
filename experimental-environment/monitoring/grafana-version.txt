@@ -1,0 +1,11 @@
+Grafana version:
+
+Grafana OSS 10.4.2
+commit: 701c851be7a930e04fbc6ebb1cd4254da80edd4c
+branch: v10.4.x
+
+Docker image:
+grafana/grafana-oss:10.4.2
+
+Docker image digest:
+grafana/grafana-oss@sha256:7d5faae481a4c6f436c99e98af11534f7fd5e8d3e35213552dd1dd02bc393d2e

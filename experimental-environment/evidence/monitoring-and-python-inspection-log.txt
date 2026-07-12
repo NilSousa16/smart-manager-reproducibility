@@ -1,0 +1,47 @@
+docker ps --format 'table {{.Names}}\t{{.Image}}\t{{.Status}}\t{{.Ports}}'
+
+NAMES        IMAGE                        STATUS             PORTS
+grafana      grafana/grafana-oss:10.4.2   Up                 0.0.0.0:3000->3000/tcp, [::]:3000->3000/tcp
+prometheus   prom/prometheus:v2.54.1      Up                 0.0.0.0:9090->9090/tcp, [::]:9090->9090/tcp
+
+docker exec prometheus prometheus --version
+
+prometheus, version 2.54.1 (branch: HEAD, revision: e6cfa720fbe6280153fab13090a483dbd40bece3)
+  build user:       root@812ffd741951
+  build date:       20240827-10:56:41
+  go version:       go1.22.6
+  platform:         linux/amd64
+  tags:             netgo,builtinassets,stringlabels
+
+docker inspect prometheus --format '{{.Config.Image}}'
+prom/prometheus:v2.54.1
+
+docker image inspect $(docker inspect prometheus --format '{{.Image}}') --format '{{index .RepoDigests 0}}'
+prom/prometheus@sha256:f6639335d34a77d9d9db382b92eeb7fc00934be8eae81dbc03b31cfe90411a94
+
+docker exec grafana grafana server -v
+Version 10.4.2 (commit: 701c851be7a930e04fbc6ebb1cd4254da80edd4c, branch: v10.4.x)
+
+docker inspect grafana --format '{{.Config.Image}}'
+grafana/grafana-oss:10.4.2
+
+docker image inspect $(docker inspect grafana --format '{{.Image}}') --format '{{index .RepoDigests 0}}'
+grafana/grafana-oss@sha256:7d5faae481a4c6f436c99e98af11534f7fd5e8d3e35213552dd1dd02bc393d2e
+
+docker inspect prometheus --format '{{range .Mounts}}{{println .Source "->" .Destination}}{{end}}'
+/home/labes2/repositories/wiser/experiments/prometheus.yml -> /etc/prometheus/prometheus.yml
+/var/lib/docker/volumes/prometheus_data/_data -> /prometheus
+
+python --version
+Python 3.10.12
+
+python -VV
+Python 3.10.12 (main, Mar  3 2026, 11:56:32) [GCC 11.4.0]
+
+which python
+/home/labes2/repositories/wiser/m2smartsimulation/backend/venv/bin/python
+
+python -m pip --version
+pip 22.0.2 from /home/labes2/repositories/wiser/m2smartsimulation/backend/venv/lib/python3.10/site-packages/pip (python 3.10)
+
+pip freeze | sort > requirements-experiment.txt

@@ -1,0 +1,16 @@
+Prometheus version:
+
+prometheus, version 2.54.1
+branch: HEAD
+revision: e6cfa720fbe6280153fab13090a483dbd40bece3
+build user: root@812ffd741951
+build date: 20240827-10:56:41
+go version: go1.22.6
+platform: linux/amd64
+tags: netgo,builtinassets,stringlabels
+
+Docker image:
+prom/prometheus:v2.54.1
+
+Docker image digest:
+prom/prometheus@sha256:f6639335d34a77d9d9db382b92eeb7fc00934be8eae81dbc03b31cfe90411a94

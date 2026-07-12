@@ -1,0 +1,18 @@
+{\color{blue}
+The Smart Manager runtime was deployed on an Amazon EC2 \texttt{t3.large}
+instance running Debian GNU/Linux 12 (bookworm), with 2~vCPUs and 7.7~GiB of
+memory visible to the guest operating system. The management modules were
+executed on Apache ServiceMix 7.0.1, based on Apache Karaf 4.0.9, using Eclipse
+Temurin OpenJDK 8u372 (64-bit Server VM). The JVM was configured with
+\texttt{-Xms128M} and \texttt{-Xmx512M}, and the running JVM used the Parallel
+Garbage Collector, as confirmed from its effective runtime flags. The simulator
+used Python 3.10.12 and communicated with the management platform through HTTP
+endpoints exposed under the \texttt{/cxf} context on port 8181. JVM metrics were
+exported using JMX Prometheus Exporter 0.20.0 on port 9661. The monitoring
+environment was executed with Prometheus 2.54.1 and Grafana OSS 10.4.2 in Docker
+containers. The complete runtime configuration, including JVM options, heap and
+garbage collector information, ServiceMix/Karaf settings, thread-pool findings,
+connector parameters, JMX Exporter rules, Prometheus scrape configuration,
+Docker image identifiers, and runtime inspection commands, is available in the
+reproducibility repository\footnote{\url{GITHUB-REPRODUCIBILITY-URL}}.
+}

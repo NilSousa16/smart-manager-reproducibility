@@ -1,0 +1,4 @@
+The simulator dependency file is now included as simulator/requirements-experiment.txt.
+It was generated with:
+
+pip freeze | sort > requirements-experiment.txt

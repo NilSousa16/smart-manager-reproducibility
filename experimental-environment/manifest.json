@@ -1,0 +1,26 @@
+{
+  "package_name": "reproducibility_smart_manager_v2",
+  "purpose": "Experimental environment documentation for reviewer reproducibility request",
+  "confirmed_versions": {
+    "os": "Debian GNU/Linux 12 (bookworm)",
+    "instance": "AWS EC2 t3.large",
+    "java": "Eclipse Temurin OpenJDK 8u372",
+    "servicemix": "7.0.1",
+    "karaf": "4.0.9",
+    "jmx_prometheus_exporter": "0.20.0",
+    "python": "3.10.12",
+    "pip": "22.0.2",
+    "prometheus": "2.54.1",
+    "grafana_oss": "10.4.2",
+    "activemq": "5.14.5",
+    "camel_cxf_integration": "2.16.5"
+  },
+  "docker_images": {
+    "prometheus": "prom/prometheus:v2.54.1",
+    "prometheus_digest": "prom/prometheus@sha256:f6639335d34a77d9d9db382b92eeb7fc00934be8eae81dbc03b31cfe90411a94",
+    "grafana": "grafana/grafana-oss:10.4.2",
+    "grafana_digest": "grafana/grafana-oss@sha256:7d5faae481a4c6f436c99e98af11534f7fd5e8d3e35213552dd1dd02bc393d2e"
+  },
+  "remaining_action": [],
+  "simulator_requirements_file": "simulator/requirements-experiment.txt"
+}
